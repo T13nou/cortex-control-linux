@@ -128,7 +128,7 @@ else
     ok "udev rule installed: unplug and replug the Quad Cortex if it is connected"
 fi
 
-if find "$PREFIX/drive_c" -iname 'Cortex Control.exe' -print -quit 2>/dev/null | grep -q .; then
+if find "$PREFIX/drive_c" -iname '*Cortex Control.exe' -print -quit 2>/dev/null | grep -q .; then
     step "Cortex Control is already installed: refreshing the menu entry"
     "$APP_DIR/cortex-control" desktop
     echo "  To look for a newer Cortex Control: cortex-control update"
