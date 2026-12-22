@@ -83,7 +83,7 @@ install_dxvk() {
 }
 
 app_exe() {
-    find "$PREFIX/drive_c" -iname 'Cortex Control.exe' -print -quit 2>/dev/null
+    find "$PREFIX/drive_c" -iname '*Cortex Control.exe' -print -quit 2>/dev/null
 }
 
 cmd_doctor() {
@@ -126,7 +126,9 @@ cmd_doctor() {
 }
 
 cc_url() {
-    echo "https://downloads.neuraldsp.com/file/cortex-control-installers/v_$1/windows/Cortex%20Control%20v$1.exe"
+    local name='Cortex%20Control'
+    newer 4.2.0 "$1" || name="Quad%20$name"  # renamed in 4.2.0
+    echo "https://downloads.neuraldsp.com/file/cortex-control-installers/v_$1/windows/$name%20v$1.exe"
 }
 
 # Newest Windows installer listed on Neural DSP's downloads page, empty if the page cannot be read.
@@ -390,7 +392,7 @@ Exec="$SELF" run
 Icon=$icon
 Terminal=false
 StartupNotify=true
-StartupWMClass=cortex control.exe
+StartupWMClass=$(basename "$(app_exe)" | tr '[:upper:]' '[:lower:]')
 Categories=AudioVideo;Audio;Music;
 Keywords=Neural;DSP;Quad;Cortex;guitar;preset;editor;
 EOF
